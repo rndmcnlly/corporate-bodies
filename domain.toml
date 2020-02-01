@@ -1,3 +1,16 @@
-  [first_sight]
-  name = "First sight"
-  description = ""
+[first_sight]
+name = "First sight"
+description = "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever"
+  
+
+[work1]
+name = "Distract yourself with work"
+description = "There's no one looking out for you other than yourself. You keep focused, and keep working. You come home exhausted each day, but at least it (barely) pays the bills."
+
+[friends]
+name = "Meet up with your high-school friends"
+description = "You haven't seen a single one of your high-school friends in years. You aren't even sure how many years. Nevertheless, they've somehow convinced you to come out tonight."
+
+[introduce]
+name = "Introduce yourself"
+desription = "After days and days of feigning disinterest"
