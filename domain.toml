@@ -48,3 +48,36 @@ name = "Go on a private date"
 
 requires = "party"
 
+description = "After the party, the nature of your relationship is starting to change. You've had experiences outside of work, and it feels perfectly comfortable. Tonight you have an event together where you stay focused on each other. There's none of the drama from those TV shows, just the perfect blend of comfort and a little surprise."
+
+[work2]
+
+name = "Work continues"
+
+requires = "party"
+
+description = "Your mind had been off work these last few weeks, even if you had been going in each day (even a weekend, actually). However, the fiscal year is ending, and there's increased pressure to get everything done right now. Done yesterday would be better."
+
+[drift]
+
+name = "Drift apart"
+
+requires = "work2"
+conflicts = "date2"
+
+description = "It seemed like something special was just beginning, but the story seemed to have stopped there. Since that one project you were assigned to together, you haven't even seen them at the office (although you are keenly aware when their name is occasionally mentioned by others)."
+
+[date2]
+
+name = "Second date"
+
+requires = "date1"
+conflicts = "drift"
+
+description = "Would a second date this soon be pushing it? No, you decide, and they agree. The experience is frustratingly wholesome -- why did life before this have to be so cruel? The evening turns out to be a bit more expensive than either of you expected, but, you joke, \"I know where you work.\""
+
+[too_fast]
+
+name = "Going to fast"
+
+requires = ""
