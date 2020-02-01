@@ -1,16 +1,50 @@
 [first_sight]
+
 name = "First sight"
+
 description = "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever"
   
 
 [work1]
+
 name = "Distract yourself with work"
+
 description = "There's no one looking out for you other than yourself. You keep focused, and keep working. You come home exhausted each day, but at least it (barely) pays the bills."
 
 [friends]
-name = "Meet up with your high-school friends"
+
+name = "Meet with high-school friends"
+
 description = "You haven't seen a single one of your high-school friends in years. You aren't even sure how many years. Nevertheless, they've somehow convinced you to come out tonight."
 
 [introduce]
+
 name = "Introduce yourself"
-desription = "After days and days of feigning disinterest"
+
+requires = "first_sight"
+
+description = "After days and days of feigning disinterest, you find yourself in an elevator with the person you've been eyeing. Despite mentally rehearsing how this conversation should go many times, you bumble through an introduction that makes you seem completely unprepared. To your surprise, it works. The tension (as if just an invisible puff of air) drifts by. Over the next week, you quickly develop a new friend. Or something more?"
+
+
+[collaborate]
+
+name = "Professional collaboration"
+
+requires = "work1 & introduce"
+
+description = "As if the world were conspiring to set you up with this new friend, you find yourself assigned to work with them on a new project. You can easily put up with the corporate nonsense if it is an excuse to be with them. Time sails by."
+
+[party]
+
+name = "Party together"
+
+requires = "collaborate & friends"
+
+description = "Your high-school friends manage to convince to to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly. That night, things go even better. A lot of the old gang is looking to what's next, and they embrace you bringing new people into the group."
+
+[date]
+
+name = "Go on a private date"
+
+requires = "party"
+
