@@ -11,7 +11,7 @@
   background: #f8f8f8;
   margin: 0ex;
   margin-bottom: 1ex;
-  animation: expand .3s ease-in-out;
+  animation: expand .3s ease-out;
 }
 
 #choicesContainer {
@@ -32,6 +32,8 @@
 
 @keyframes expand {
   from {
+    top: -100px;
+    opacity: 0;
     transform: scale(0);
   }
 }
