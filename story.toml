@@ -14,8 +14,6 @@ description = [
   "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever.",
   "Cliché, sure, but you think this is kinda sorta just what you need right now"]
 
-  
-
 [work1]
 
 name = "Distract yourself with work"
@@ -58,6 +56,7 @@ description = ["Your high-school friends manage to convince to come out for a ni
 
 name = "Go on a private date"
 requires = "party"
+conflicts = "drift"
 
 description = "After the party, the nature of your relationship is starting to change. You've had experiences outside of work, and it feels perfectly comfortable. Tonight, you have an event together where you stay focused on each other. There's none of the drama from those TV shows, just the perfect blend of comfort and a little surprise."
 

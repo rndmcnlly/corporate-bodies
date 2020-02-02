@@ -12,6 +12,7 @@
   margin: 0ex;
   margin-bottom: 1ex;
   animation: expand 0.3s ease-out;
+  hyphens: auto;
 }
 
 #choicesContainer button {
@@ -33,4 +34,8 @@
     opacity: 0;
     transform: scale(0);
   }
+}
+
+body {
+  width: 32em;
 }

@@ -21,6 +21,7 @@ const story = {
       };
       choicesContainer.appendChild(button);
     }
+    choicesContainer.scrollIntoView(false);
   }
 };
 
@@ -102,6 +103,12 @@ function updateChoices() {
         if (!inventory.has(scene.requires)) {
           continue;
         }
+      }
+    }
+    
+    if (scene.conflicts) {
+      if(inventory.has(scene.conflicts)) {
+        continue;
       }
     }
 
