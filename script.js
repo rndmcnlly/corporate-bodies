@@ -2,17 +2,17 @@
 /* global titleContainer storyContainer choicesContainer */
 
 const story = {
-  setTitle: (text) => {
+  setTitle: text => {
     titleContainer.textContent = text;
   },
-  appendChunk: (text) => {
+  appendChunk: text => {
     let p = document.createElement("p");
     p.textContent = text;
     storyContainer.appendChild(p);
   },
-  allowChoices: (items) => {
-    choicesContainer.innerText = '';
-    for(let item of items) {
+  allowChoices: items => {
+    choicesContainer.innerText = "";
+    for (let item of items) {
       let button = document.createElement("button");
       button.textContent = item;
       choicesContainer.appendChild(button);
@@ -21,15 +21,24 @@ const story = {
 };
 
 fetch("story.toml").then(async response => {
-  const text = await response.text();
-  const domain = toml.parse(text);
+  setup(await response.text());
 });
 
-let inventory = [];
 
-function setup(domain, story) {
+let domain;
+let inventory;
+
+function setup(text, story) {
+  domain = toml.parse(text);
+  
   story.setTitle(domain.title);
   for (let chunk in story.intro) {
     story.appendChunk(chunk);
   }
+  
+  inventory = [];
+}
+
+function applyChoice(chosenItem) {
+  
 }
