@@ -1,28 +1,21 @@
-@import url('https://fonts.googleapis.com/css?family=Amiri|Vidaloka&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Vidaloka&display=swap');
 
 #titleContainer {
   font-family: 'Vidaloka', serif;
 }
 
 #storyContainer p {
-  margin: 1ex;
-  padding: 1ex;
+  font-family: 'Amiri', serif;
+  padding: 1em;
   border-radius: 1ex;
   background: #f8f8f8;
-  box-shadow: 0 0 1ex #aaa;
-  font-family: 'Amiri', serif;
+  margin: 0ex;
+  margin-bottom: 1ex;
 }
 
-
-#choicesContainer {
-  padding: 1em;
-  text-align: center;
-}
 
 #choicesContainer button {
   border-radius: 1ex;
-  xmargin: 1ex;
-  font-family: 'Amiri', serif;
   background: #eee;
   transition: 0.3s;
 }

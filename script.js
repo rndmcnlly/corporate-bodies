@@ -6,3 +6,18 @@ fetch("story.toml").then(async response => {
   console.log(domain);
 });
 
+let inventory = [];
+
+function startStory(domain) {
+  return {
+    title: domain.title,
+    state: []
+  }
+}
+
+function updateStory(domain, state) {
+  return {
+    next_state: state,
+    choices: []
+  }
+}
