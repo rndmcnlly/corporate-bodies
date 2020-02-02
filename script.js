@@ -7,11 +7,12 @@ fetch("story.toml").then(async response => {
 });
 
 let inventory = [];
+let 
 
-function startStory(domain) {
-  return {
-    title: domain.title,
-    state: []
+function setup(domain, story) {
+  story.setTitle(domain.title);
+  for (let chunk in story.intro) {
+    story.appendChunk(chunk);
   }
 }
 
