@@ -1,5 +1,6 @@
 /* global toml */
 /* global titleContainer storyContainer choicesContainer */
+/* global start applyChoice */
 
 const story = {
   setTitle: text => {
@@ -26,6 +27,6 @@ const story = {
 };
 
 fetch(document.currentScript.dataset.domain).then(async response => {
-  setup(await response.text());
+  start(await response.text());
 });
 

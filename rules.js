@@ -4,12 +4,16 @@
 let domain;
 let inventory;
 
-function setup(text) {
+function start(text) {
   domain = toml.parse(text);
   story.setTitle(domain.title);
   delete domain.title;
-  for (let chunk of domain.introduction) {
-    story.appendChunk(chunk);
+  if(Array.isArray(domain.introduction)) {
+    for (let chunk of domain.introduction) {
+      story.appendChunk(chunk);
+    }
+  } else {
+    story.appendChunk(domain.introduction);
   }
   delete domain.introduction;
   inventory = new Set();
@@ -79,8 +83,4 @@ function evaluateCondition(expr) {
     }
   }
   return false; // no disjuncts satisfied
-}
-
-function chunkify(description) {
-  if(typeof descrip)
 }
