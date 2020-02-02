@@ -44,6 +44,15 @@ requires = "first_sight"
 
 description = ["After days and days of feigning disinterest, you find yourself in an elevator with the person you've been eyeing. Despite mentally rehearsing how this conversation should go many times, you bumble through an introduction that makes you seem completely unprepared. To your surprise, it works. The tension (as if just an invisible puff of air) drifts away.",
   "Over the next week, you quickly develop a new friend. Or something more?"]
+  
+[policy]
+
+name = "Policy"
+requires = "introduce"
+conflicts = "party"
+
+description = ["A moment from the orientation event on your first day here pops into your head. When reviewing corporate policies, the trainer had made some comment workplace romances. The room had chuckled at the comment, but you had apparently missed the joke. You navigate to the humann resources page on the intranet, click into the search box, then type \"romance\". Zero results found.",
+  "A second later, you catch yourself&mdash;looking for love in all the wrong places. Of course this policy document isn't going to use a word like \"romance.\" It's going to use some twisted legalese like \"\"
 
 
 [collaborate]
