@@ -42,33 +42,58 @@ function setup(text) {
 }
 
 function applyChoice(chosenItem) {
-  inventory.add(chosenItem.item);
+  console.log(chosenItem.key);
+  inventory.add(chosenItem.key);
   updateChoices();
 }
 
 function updateChoices() {
+  console.log('update with', inventory);
+  
   const choices = [];
-    
+
   for (let key of Object.keys(domain)) {
     if (key == "title" || key == "intro") {
       continue;
     }
-    
+
     const scene = domain[key];
     let item = scene.name;
-    scene.key = key;
-    
+    item.key = key;
+
     if (scene.requires) {
-      if (scene.requies.match(/||/)) {
+      if (scene.requires.match(/\|\|/)) {
         let disjuncts = scene.requires.split("||").map(s => s.trim());
-        consolel
+
+        let sat = false;
+        for (let item of disjuncts) {
+          if (inventory.has(item)) {
+            sat = true;
+          }
+        }
+        if (!sat) {
+          continue;
+        }
+      } else if (scene.requires.match("&&")) {
+        let conjuncts = scene.requires.split("&&").map(s => s.trim());
+        let sat = true;
+        for (let item of conjuncts) {
+          if (!inventory.has(item)) {
+            sat = false;
+          }
+        }
+        if (!sat) {
+          continue;
+        }
+      } else {
+        if (!inventory.has(scene.requires)) {
+          continue;
+        }
       }
-      let conjuncts = scene.requires.split("&&").map(s => s.trim());
-      console.log(conjuncts);
     }
-    
+
     choices.push(item);
   }
-  
+
   story.provideChoices(choices);
 }
