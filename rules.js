@@ -1,43 +1,17 @@
 /* global toml */
-/* global titleContainer storyContainer choicesContainer */
-
-const story = {
-  setTitle: text => {
-    document.title = text;
-    titleContainer.innerHTML = text;
-  },
-  appendChunk: text => {
-    let p = document.createElement("p");
-    p.innerHTML = text;
-    storyContainer.appendChild(p);
-  },
-  provideChoices: items => {
-    choicesContainer.innerText = "";
-    for (let item of items) {
-      const button = document.createElement("button");
-      button.innerHTML = item.text;
-      button.onclick = () => {
-        applyChoice(item.target);
-      };
-      choicesContainer.appendChild(button);
-    }
-    window.scrollTo(0, document.body.scrollHeight);
-  }
-};
-
-fetch("story.toml").then(async response => {
-  setup(await response.text());
-});
+/* global story */
 
 let domain;
 let inventory;
 
 function setup(text) {
   domain = toml.parse(text);
-  story.setTitle(domain.SETUP.title);
-  for (let chunk of domain.SETUP.intro) {
+  story.setTitle(domain.title);
+  delete domain.title;
+  for (let chunk of domain.introduction) {
     story.appendChunk(chunk);
   }
+  delete domain.introduction;
   inventory = new Set();
   updateChoices();
 }
@@ -52,6 +26,7 @@ function applyChoice(target) {
   } else {
     story.appendChunk(scene.description);
   }
+
   updateChoices();
 }
 
@@ -59,9 +34,6 @@ function updateChoices() {
   const choices = [];
 
   for (let key of Object.keys(domain)) {
-    if (key == "SETUP") {
-      continue;
-    }
 
     if (inventory.has(key)) {
       continue;
@@ -107,4 +79,8 @@ function evaluateCondition(expr) {
     }
   }
   return false; // no disjuncts satisfied
+}
+
+function chunkify(description) {
+  if(typeof descrip)
 }
