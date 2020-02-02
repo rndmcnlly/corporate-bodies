@@ -4,17 +4,29 @@
   font-family: 'Vidaloka', serif;
 }
 
-#storyContainer {
+#storyContainer p {
+  margin: 1ex;
+  padding: 1ex;
+  border-radius: 1ex;
+  background: #f8f8f8;
+  box-shadow: 0 0 1ex #aaa;
   font-family: 'Amiri', serif;
 }
 
-#storyContainer p {
-  border: thin solid black;
-}
 
-#choicesContainer
+#choicesContainer {
+  padding: 1em;
+  text-align: center;
+}
 
 #choicesContainer button {
-  margin: 1ex;
+  border-radius: 1ex;
+  xmargin: 1ex;
   font-family: 'Amiri', serif;
+  background: #eee;
+  transition: 0.3s;
+}
+
+#choicesContainer button:hover {
+  background: #fff;
 }
