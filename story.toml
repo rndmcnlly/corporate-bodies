@@ -1,9 +1,10 @@
+[SETUP]
+
 title = "Corporate Bodies"
 
 intro = [
   "You have 15,180 unread emails. On the other hand, you have zero unread notifications on your social media apps&mdash;that shows diligence.",
-  "You aren't currently dating anyone, as if that is anything newsworthy for you, but you are thinking changing that situation might be something to take on this year.",
-  ]
+  "You aren't currently dating anyone, as if that is anything newsworthy for you, but you are thinking changing that situation might be something to take on this year."]
 
 
 [first_sight]
@@ -51,8 +52,8 @@ name = "Policy"
 requires = "introduce"
 conflicts = "party"
 
-description = ["A moment from the orientation event on your first day here pops into your head. When reviewing corporate policies, the trainer had made some comment workplace romances. The room had chuckled at the comment, but you had apparently missed the joke. You navigate to the humann resources page on the intranet, click into the search box, then type \"romance\". Zero results found.",
-  "A second later, you catch yourself&mdash;looking for love in all the wrong places. Of course this policy document isn't going to use a word like \"romance.\" It's going to use some twisted legalese like \"\"
+description = ["A moment from the orientation event on your first day here pops into your head. When reviewing corporate policies, the trainer had made some comment workplace romances. The room had chuckled at the comment, but you had apparently missed the joke. You navigate to the human resources page, click into the search box, then type \"romance\"&mdash;zero results found.",
+  "A second later, you catch yourself&mdash;looking for love in all the wrong places. Of course this policy document isn't going to use a word like \"romance.\" It's going to use some twisted legalese like ... like you can't even think of what they'd call it. You close the window."]
 
 
 [collaborate]

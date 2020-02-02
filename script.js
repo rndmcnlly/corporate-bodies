@@ -21,7 +21,7 @@ const story = {
       };
       choicesContainer.appendChild(button);
     }
-    window.scrollTo(0,document.body.scrollHeight);
+    window.scrollTo(0, document.body.scrollHeight);
   }
 };
 
@@ -34,8 +34,8 @@ let inventory;
 
 function setup(text) {
   domain = toml.parse(text);
-  story.setTitle(domain.title);
-  for (let chunk of domain.intro) {
+  story.setTitle(domain.SETUP.title);
+  for (let chunk of domain.SETUP.intro) {
     story.appendChunk(chunk);
   }
   inventory = new Set();
@@ -52,7 +52,6 @@ function applyChoice(target) {
   } else {
     story.appendChunk(scene.description);
   }
-
   updateChoices();
 }
 
@@ -60,7 +59,7 @@ function updateChoices() {
   const choices = [];
 
   for (let key of Object.keys(domain)) {
-    if (key == "title" || key == "intro") {
+    if (key == "SETUP") {
       continue;
     }
 
@@ -69,10 +68,6 @@ function updateChoices() {
     }
 
     const scene = domain[key];
-    let item = {
-      text: scene.name,
-      target: key
-    };
 
     if (scene.requires && !evaluateCondition(scene.requires)) {
       continue;
@@ -82,26 +77,27 @@ function updateChoices() {
       continue;
     }
 
-    choices.push(item);
+    choices.push({
+      text: scene.name,
+      target: key
+    });
   }
 
   story.provideChoices(choices);
 }
 
 function evaluateCondition(expr) {
-  
-  if(typeof expr == 'string') {
-    expr = [ expr ]; // convert to conjunction of one item
+  if (typeof expr == "string") {
+    expr = [expr]; // convert to conjunction of one item
   }
-  
-  if(typeof expr[0] == 'string') {
-    expr = [ expr ]; // convert to disjunction of one item
+
+  if (typeof expr[0] == "string") {
+    expr = [expr]; // convert to disjunction of one item
   }
-  
-  
+
   for (let term of expr) {
     let satisfied = true;
-    for(let factor of term) {
+    for (let factor of term) {
       if (!inventory.has(factor)) {
         satisfied = false;
       }
@@ -111,5 +107,4 @@ function evaluateCondition(expr) {
     }
   }
   return false; // no disjuncts satisfied
-  
 }
