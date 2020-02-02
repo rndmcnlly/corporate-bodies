@@ -18,7 +18,7 @@ const story = {
       button.innerHTML = item;
       button.onclick = () => {
         applyChoice(item);
-      }
+      };
       choicesContainer.appendChild(button);
     }
   }
@@ -27,7 +27,6 @@ const story = {
 fetch("story.toml").then(async response => {
   setup(await response.text());
 });
-
 
 let domain;
 let inventory;
@@ -43,12 +42,33 @@ function setup(text) {
 }
 
 function applyChoice(chosenItem) {
-  inventory.add(chosenItem);
+  inventory.add(chosenItem.item);
   updateChoices();
 }
 
 function updateChoices() {
-  for(let k of Object.keys(domain)) {
-    console.log(k);
+  const choices = [];
+    
+  for (let key of Object.keys(domain)) {
+    if (key == "title" || key == "intro") {
+      continue;
+    }
+    
+    const scene = domain[key];
+    let item = scene.name;
+    scene.key = key;
+    
+    if (scene.requires) {
+      if (scene.requies.match(/||/)) {
+        let disjuncts = scene.requires.split("||").map(s => s.trim());
+        consolel
+      }
+      let conjuncts = scene.requires.split("&&").map(s => s.trim());
+      console.log(conjuncts);
+    }
+    
+    choices.push(item);
   }
+  
+  story.provideChoices(choices);
 }

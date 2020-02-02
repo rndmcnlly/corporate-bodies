@@ -1,20 +1,17 @@
-@import url('https://fonts.googleapis.com/css?family=Vidaloka&display=swap');
+@import url("https://fonts.googleapis.com/css?family=Vidaloka&display=swap");
 
 #titleContainer {
-  font-family: 'Vidaloka', serif;
+  font-family: "Vidaloka", serif;
 }
 
 #storyContainer p {
-  font-family: 'Amiri', serif;
+  font-family: "Amiri", serif;
   padding: 1em;
   border-radius: 1ex;
   background: #f8f8f8;
   margin: 0ex;
   margin-bottom: 1ex;
-  animation: expand .3s ease-out;
-}
-
-#choicesContainer {
+  animation: expand 0.3s ease-out;
 }
 
 #choicesContainer button {
@@ -22,8 +19,9 @@
   background: #eee;
   transition: 0.3s;
   margin-right: 1ex;
-  
-  animation: expand .3s ease-in-out;
+  margin-top: 1ex;
+
+  animation: expand 0.3s ease-in-out;
 }
 
 #choicesContainer button:hover {
@@ -32,7 +30,6 @@
 
 @keyframes expand {
   from {
-    top: -100px;
     opacity: 0;
     transform: scale(0);
   }
