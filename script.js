@@ -21,7 +21,7 @@ const story = {
       };
       choicesContainer.appendChild(button);
     }
-    choicesContainer.scrollIntoView(false);
+    window.scrollTo(0,document.body.scrollHeight);
   }
 };
 
@@ -111,4 +111,8 @@ function evaluateCondition(expr) {
   } else {
     return inventory.has(expr.trim());
   }
+}
+
+function evaluateCondition2(expr) {
+  if(typeof expr)
 }

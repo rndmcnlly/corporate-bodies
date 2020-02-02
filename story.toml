@@ -12,14 +12,23 @@ name = "First sight"
 
 description = [
   "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever.",
-  "Cliché, sure, but you think this is kinda sorta just what you need right now"]
+  "Cliché, sure, but you think this is kinda sorta just what you need right now."]
+  
+[glance]
+
+name = "Glance"
+
+requires = "first_sight"
+conflicts = "introduce"
+
+description = "A day later you found yourself lingering in the lobby, hoping to catch a glipse of them again. Feeling self-conscious, you make a show of unlocking your phone to pull up your email. In that moment, they walk through the door, your eyes meet for a fraction of a second (just enough!). You feel compelled to look away, snapping your eyes back down to the phone. You gesture to dismiss a notification at the top of the screen, but a second later you realized you hadn't even read it. If it was important, you tell yourself, it'll come back somehow."
 
 [work1]
 
 name = "Distract yourself with work"
 
 description = ["There's no one looking out for you other than yourself. You keep focused, and keep working. You come home exhausted each day, but at least it (barely) pays the bills.",
-"Your unread email count, just like your 401k account, incrementally ticks up each day. You get to spend your emails when you retire, right?"]
+"Your unread email count, just like your 401k account balance, incrementally ticks up each day. You get to spend your emails when you retire, right?"]
 
 [friends]
 
