@@ -15,9 +15,9 @@ const story = {
     choicesContainer.innerText = "";
     for (let item of items) {
       const button = document.createElement("button");
-      button.innerHTML = item;
+      button.innerHTML = item.text;
       button.onclick = () => {
-        applyChoice(item);
+        applyChoice(item.target);
       };
       choicesContainer.appendChild(button);
     }
@@ -41,14 +41,21 @@ function setup(text) {
   updateChoices();
 }
 
-function applyChoice(chosenItem) {
-  console.log(chosenItem.key);
-  inventory.add(chosenItem.key);
+function applyChoice(target) {
+  inventory.add(target);
+  let scene = domain[target];
+  if (Array.isArray(scene.description)) {
+    for(let chunk of scene.description) {
+      story.appendChunk(chunk);
+    }
+  } else {
+    story.appendChunk(scene.description);
+  }
+  
   updateChoices();
 }
 
 function updateChoices() {
-  console.log('update with', inventory);
   
   const choices = [];
 
@@ -56,11 +63,17 @@ function updateChoices() {
     if (key == "title" || key == "intro") {
       continue;
     }
+    
+    if (inventory.has(key)) {
+      continue;
+    }
 
     const scene = domain[key];
-    let item = scene.name;
-    item.key = key;
-
+    let item = {
+      text: scene.name,
+      target: key
+    };
+    
     if (scene.requires) {
       if (scene.requires.match(/\|\|/)) {
         let disjuncts = scene.requires.split("||").map(s => s.trim());

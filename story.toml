@@ -1,7 +1,7 @@
 title = "Corporate Bodies"
 
 intro = [
-  "You have 15,180 unread emails. On the other hand, you have zero unread notifications on your social media apps&mdash;that shows dilligence.",
+  "You have 15,180 unread emails. On the other hand, you have zero unread notifications on your social media apps&mdash;that shows diligence.",
   "You aren't currently dating anyone, as if that is anything newsworthy for you, but you are thinking changing that situation might be something to take on this year.",
   ]
 
@@ -12,7 +12,7 @@ name = "First sight"
 
 description = [
   "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever.",
-  "Chiché, sure, but you think this is kinda sorta just what you need right now"]
+  "Cliché, sure, but you think this is kinda sorta just what you need right now"]
 
   
 
@@ -35,7 +35,7 @@ description = "You haven't seen a single one of your high-school friends in year
 name = "Introduce yourself"
 requires = "first_sight"
 
-description = ["After days and days of feigning disinterest, you find yourself in an elevator with the person you've been eyeing. Despite mentally rehearsing how this conversation should go many times, you bumble through an introduction that makes you seem completely unprepared. To your surprise, it works. The tension (as if just an invisible puff of air) drifts by.",
+description = ["After days and days of feigning disinterest, you find yourself in an elevator with the person you've been eyeing. Despite mentally rehearsing how this conversation should go many times, you bumble through an introduction that makes you seem completely unprepared. To your surprise, it works. The tension (as if just an invisible puff of air) drifts away.",
   "Over the next week, you quickly develop a new friend. Or something more?"]
 
 
@@ -51,15 +51,15 @@ description = "As if the world were conspiring to set you up with this new frien
 name = "Party together"
 requires = "collaborate && friends"
 
-description = ["Your high-school friends manage to convince to to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
+description = ["Your high-school friends manage to convince to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
   "That night, things go even better. A lot of the old gang is looking to what's next, and they embrace you bringing new people into the group."]
 
-[date]
+[date1]
 
 name = "Go on a private date"
 requires = "party"
 
-description = "After the party, the nature of your relationship is starting to change. You've had experiences outside of work, and it feels perfectly comfortable. Tonight you have an event together where you stay focused on each other. There's none of the drama from those TV shows, just the perfect blend of comfort and a little surprise."
+description = "After the party, the nature of your relationship is starting to change. You've had experiences outside of work, and it feels perfectly comfortable. Tonight, you have an event together where you stay focused on each other. There's none of the drama from those TV shows, just the perfect blend of comfort and a little surprise."
 
 [work2]
 
