@@ -49,14 +49,14 @@ description = ["After days and days of feigning disinterest, you find yourself i
 [collaborate]
 
 name = "Professional collaboration"
-requires = "work1 && introduce"
+requires = ["work1", "introduce"]
 
 description = "As if the world were conspiring to set you up with this new friend, you find yourself assigned to work with them on a new project. You can easily put up with the corporate nonsense if it is an excuse to be with them. Time sails by."
 
 [party]
 
 name = "Party together"
-requires = "collaborate && friends"
+requires = ["collaborate", "friends"]
 
 description = ["Your high-school friends manage to convince to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
   "That night, things go even better. A lot of the old gang is looking to what's next, and they embrace you bringing new people into the group."]
@@ -95,14 +95,14 @@ description = ["Would a second date this soon be pushing it? No, you decide, and
 
 [too_fast]
 
-name = "Going to fast"
+name = "Going too fast"
 requires = "date2"
 
-description = "Going to fast?? What? But you-- Ugh. You've never understood this whole dating thing. If work continues to only leave you scraps of time here and there, maybe you'll never understand it."
+description = "Going too fast?? What? But you-- Ugh. You've never understood this whole dating thing. Were you supposed to see this coming? If work continues to only leave you scraps of time here and there, maybe you'll never understand it."
 
 [work3]
 
 name = "Back to work"
-requires = "too_fast || drift"
+requires = [["too_fast"],["drift"]]
 
 description = "In time you'll forget them, in time. Meanwhile, your unread emails now total 15,205. A notification pop-up just now brings in two more."

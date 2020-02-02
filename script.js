@@ -89,30 +89,27 @@ function updateChoices() {
 }
 
 function evaluateCondition(expr) {
-  if (expr.match(/\|\|/)) {
-    let disjuncts = expr.split("||").map(s => s.trim());
-
-    let sat = false;
-    for (let item of disjuncts) {
-      if (inventory.has(item)) {
-        sat = true;
-      }
-    }
-    return sat;
-  } else if (expr.match("&&")) {
-    let conjuncts = expr.split("&&").map(s => s.trim());
-    let sat = true;
-    for (let item of conjuncts) {
-      if (!inventory.has(item)) {
-        sat = false;
-      }
-    }
-    return sat;
-  } else {
-    return inventory.has(expr.trim());
+  
+  if(typeof expr == 'string') {
+    expr = [ expr ]; // convert to conjunction of one item
   }
-}
-
-function evaluateCondition2(expr) {
-  if(typeof expr)
+  
+  if(typeof expr[0] == 'string') {
+    expr = [ expr ]; // convert to disjunction of one item
+  }
+  
+  
+  for (let term of expr) {
+    let satisfied = true;
+    for(let factor of term) {
+      if (!inventory.has(factor)) {
+        satisfied = false;
+      }
+    }
+    if (satisfied) {
+      return true; // this term was satisfied
+    }
+  }
+  return false; // no disjuncts satisfied
+  
 }
