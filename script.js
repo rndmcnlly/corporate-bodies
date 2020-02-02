@@ -46,25 +46,24 @@ function applyChoice(target) {
   inventory.add(target);
   let scene = domain[target];
   if (Array.isArray(scene.description)) {
-    for(let chunk of scene.description) {
+    for (let chunk of scene.description) {
       story.appendChunk(chunk);
     }
   } else {
     story.appendChunk(scene.description);
   }
-  
+
   updateChoices();
 }
 
 function updateChoices() {
-  
   const choices = [];
 
   for (let key of Object.keys(domain)) {
     if (key == "title" || key == "intro") {
       continue;
     }
-    
+
     if (inventory.has(key)) {
       continue;
     }
@@ -74,46 +73,42 @@ function updateChoices() {
       text: scene.name,
       target: key
     };
-    
-    if (scene.requires) {
-      if (scene.requires.match(/\|\|/)) {
-        let disjuncts = scene.requires.split("||").map(s => s.trim());
 
-        let sat = false;
-        for (let item of disjuncts) {
-          if (inventory.has(item)) {
-            sat = true;
-          }
-        }
-        if (!sat) {
-          continue;
-        }
-      } else if (scene.requires.match("&&")) {
-        let conjuncts = scene.requires.split("&&").map(s => s.trim());
-        let sat = true;
-        for (let item of conjuncts) {
-          if (!inventory.has(item)) {
-            sat = false;
-          }
-        }
-        if (!sat) {
-          continue;
-        }
-      } else {
-        if (!inventory.has(scene.requires)) {
-          continue;
-        }
-      }
+    if (scene.requires && !evaluateCondition(scene.requires)) {
+      continue;
     }
-    
-    if (scene.conflicts) {
-      if(inventory.has(scene.conflicts)) {
-        continue;
-      }
+
+    if (scene.conflicts && evaluateCondition(scene.conflicts)) {
+      continue;
     }
 
     choices.push(item);
   }
 
   story.provideChoices(choices);
+}
+
+function evaluateCondition(expr) {
+  if (expr.match(/\|\|/)) {
+    let disjuncts = expr.split("||").map(s => s.trim());
+
+    let sat = false;
+    for (let item of disjuncts) {
+      if (inventory.has(item)) {
+        sat = true;
+      }
+    }
+    return sat;
+  } else if (expr.match("&&")) {
+    let conjuncts = expr.split("&&").map(s => s.trim());
+    let sat = true;
+    for (let item of conjuncts) {
+      if (!inventory.has(item)) {
+        sat = false;
+      }
+    }
+    return sat;
+  } else {
+    return inventory.has(expr.trim());
+  }
 }
