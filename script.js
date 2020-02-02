@@ -5,3 +5,4 @@ fetch("story.toml").then(async response => {
   const domain = toml.parse(text);
   console.log(domain);
 });
+
