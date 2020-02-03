@@ -1,17 +1,12 @@
 title = "Test: Rejoin"
 
-introduction = ["In this test story, the player can continue by satisfing either one of two optional requirements. (This story also tests support for multi-chunk introductions.)",
-  "What kind of 🌯will you be having?"]
+introduction = ["In this test story, the player can continue by satisfing any of several alternative requirements. (This story also tests support for multi-chunk introductions.)",
+  "Welcome to CyberBurger, can I take your order?"]
   
 [storylets.meat]
 name = "Meat"
-description = "<i>Anything with myosin and actin, please.</i>"
+description = "One order of Chicken+, please."
 
 [storylets.veg]
 name = "Veg"
-description = "<i>Just avocado. Avocado and, like, nothing else.</i>"
-
-[storylets.end]
-name = "End"
-description = "Weird, but okay. That'll be $8.95"
-requires = [["meat"],["veg"]]
+description = "A bowl"
