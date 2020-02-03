@@ -2,7 +2,7 @@
 /* global engine */
 
 let domain;
-let inventory;
+let history;
 
 function start(text) {
   domain = toml.parse(text);
@@ -14,12 +14,12 @@ function start(text) {
   } else {
     engine.appendChunk(domain.introduction);
   }
-  inventory = new Set();
+  history = new Set();
   updateChoices();
 }
 
 function applyChoice(target) {
-  inventory.add(target);
+  history.add(target);
   let scene = domain.storylets[target];
   if (Array.isArray(scene.description)) {
     for (let chunk of scene.description) {
@@ -36,7 +36,7 @@ function updateChoices() {
   const choices = [];
 
   for (let key of Object.keys(domain.storylets)) {
-    if (inventory.has(key)) {
+    if (history.has(key)) {
       continue;
     }
 
@@ -71,7 +71,7 @@ function evaluateCondition(expr) {
   for (let term of expr) {
     let satisfied = true;
     for (let factor of term) {
-      if (!inventory.has(factor)) {
+      if (!history.has(factor)) {
         satisfied = false;
       }
     }
