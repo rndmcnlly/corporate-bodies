@@ -1,0 +1,13 @@
+title = "Test: Chain"
+
+introduction = "In this test story, the player is presented with a linear sequence of available storylets (each that emit a single narrative chunk)."
+
+[storylet.1]
+name = "One"
+description = "Storylet 1"
+
+[storylet.2]
+name = "Two"
+description = "Storylet 2"
+requires = "1"
+

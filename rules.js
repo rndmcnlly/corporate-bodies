@@ -7,7 +7,6 @@ let inventory;
 function start(text) {
   domain = toml.parse(text);
   story.setTitle(domain.title);
-  delete domain.title;
   if(Array.isArray(domain.introduction)) {
     for (let chunk of domain.introduction) {
       story.appendChunk(chunk);
@@ -15,14 +14,13 @@ function start(text) {
   } else {
     story.appendChunk(domain.introduction);
   }
-  delete domain.introduction;
   inventory = new Set();
   updateChoices();
 }
 
 function applyChoice(target) {
   inventory.add(target);
-  let scene = domain[target];
+  let scene = domain.storylets[target];
   if (Array.isArray(scene.description)) {
     for (let chunk of scene.description) {
       story.appendChunk(chunk);
@@ -37,13 +35,13 @@ function applyChoice(target) {
 function updateChoices() {
   const choices = [];
 
-  for (let key of Object.keys(domain)) {
+  for (let key of Object.keys(domain.storylets)) {
 
     if (inventory.has(key)) {
       continue;
     }
 
-    const scene = domain[key];
+    const scene = domain.storylets[key];
 
     if (scene.requires && !evaluateCondition(scene.requires)) {
       continue;

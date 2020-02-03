@@ -5,7 +5,7 @@ introduction = [
   "You aren't currently dating anyone, as if that is anything newsworthy for you, but you are thinking changing that situation might be something to take on this year."]
 
 
-[first_sight]
+[storylets.first_sight]
 
 name = "First sight"
 
@@ -13,7 +13,7 @@ description = [
   "You've heard things about love at first sight, but you've never experienced anything remotely like that before. Today feels different. You've never seen <i>this</i> person before, but somehow you feel like you've known them forever.",
   "Cliché, sure, but you think this is kinda sorta just what you need right now."]
   
-[glance]
+[storylets.glance]
 
 name = "Glance"
 
@@ -22,21 +22,21 @@ conflicts = "introduce"
 
 description = "A day later you found yourself lingering in the lobby, hoping to catch a glipse of them again. Feeling self-conscious, you make a show of unlocking your phone to pull up your email. In that moment, they walk through the door, your eyes meet for a fraction of a second (just enough!). You feel compelled to look away, snapping your eyes back down to the phone. You gesture to dismiss a notification at the top of the screen, but a second later you realized you hadn't even read it. If it was important, you tell yourself, it'll come back somehow."
 
-[work1]
+[storylets.work1]
 
 name = "Distract yourself with work"
 
 description = ["There's no one looking out for you other than yourself. You keep focused, and keep working. You come home exhausted each day, but at least it (barely) pays the bills.",
 "Your unread email count, just like your 401k account balance, incrementally ticks up each day. You get to spend your emails when you retire, right?"]
 
-[friends]
+[storylets.friends]
 
 name = "Meet with high-school friends"
 requires = "work1"
 
 description = "You haven't seen a single one of your high-school friends in years. You aren't even sure how many years. Nevertheless, they've somehow convinced you to come out tonight."
 
-[introduce]
+[storylets.introduce]
 
 name = "Introduce yourself"
 requires = "first_sight"
@@ -44,7 +44,7 @@ requires = "first_sight"
 description = ["After days and days of feigning disinterest, you find yourself in an elevator with the person you've been eyeing. Despite mentally rehearsing how this conversation should go many times, you bumble through an introduction that makes you seem completely unprepared. To your surprise, it works. The tension (as if just an invisible puff of air) drifts away.",
   "Over the next week, you quickly develop a new friend. Or something more?"]
   
-[policy]
+[storylets.policy]
 
 name = "Policy"
 requires = "introduce"
@@ -54,14 +54,14 @@ description = ["A moment from the orientation event on your first day here pops 
   "A second later, you catch yourself&mdash;looking for love in all the wrong places. Of course this policy document isn't going to use a word like \"romance.\" It's going to use some twisted legalese like ... like you can't even think of what they'd call it. You close the window."]
 
 
-[collaborate]
+[storylets.collaborate]
 
 name = "Professional collaboration"
 requires = ["work1", "introduce"]
 
 description = "As if the world were conspiring to set you up with this new friend, you find yourself assigned to work with them on a new project. You can easily put up with the corporate nonsense if it is an excuse to be with them. Time sails by."
 
-[party]
+[storylets.party]
 
 name = "Party together"
 requires = ["collaborate", "friends"]
@@ -69,7 +69,7 @@ requires = ["collaborate", "friends"]
 description = ["Your high-school friends manage to convince to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
   "That night, things go even better. A lot of the old gang is looking to what's next, and they embrace you bringing new people into the group."]
 
-[date1]
+[storylets.date1]
 
 name = "Go on a private date"
 requires = "party"
@@ -77,14 +77,14 @@ conflicts = "drift"
 
 description = "After the party, the nature of your relationship is starting to change. You've had experiences outside of work, and it feels perfectly comfortable. Tonight, you have an event together where you stay focused on each other. There's none of the drama from those TV shows, just the perfect blend of comfort and a little surprise."
 
-[work2]
+[storylets.work2]
 
 name = "Work continues"
 requires = "party"
 
 description = "Your mind had been off work these last few weeks, even if you had been going in each day (even a weekend, actually). However, the fiscal year is ending, and there's increased pressure to get everything done right now. Done yesterday would be better."
 
-[drift]
+[storylets.drift]
 
 name = "Drift apart"
 requires = "work2"
@@ -92,7 +92,7 @@ conflicts = "date2"
 
 description = "It seemed like something special was just beginning, but the story seemed to have stopped there. Since that one project you were assigned to together, you haven't even seen them at the office (although you are keenly aware when their name is occasionally mentioned by others)."
 
-[date2]
+[storylets.date2]
 
 name = "Second date"
 requires = "date1"
@@ -101,14 +101,14 @@ conflicts = "drift"
 description = ["Would a second date this soon be pushing it? No, you decide, and they agree. The experience is frustratingly wholesome -- why did life before this have to be so cruel?",
   "The evening turns out to be a bit more expensive than either of you expected, but, you joke, \"I know where you work.\""]
 
-[too_fast]
+[storylets.too_fast]
 
 name = "Going too fast"
 requires = "date2"
 
 description = "Going too fast?? What? But you-- Ugh. You've never understood this whole dating thing. Were you supposed to see this coming? If work continues to only leave you scraps of time here and there, maybe you'll never understand it."
 
-[work3]
+[storylets.work3]
 
 name = "Back to work"
 requires = [["too_fast"],["drift"]]
