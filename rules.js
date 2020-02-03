@@ -7,7 +7,7 @@ let inventory;
 function start(text) {
   domain = toml.parse(text);
   engine.setTitle(domain.title);
-  if(Array.isArray(domain.introduction)) {
+  if (Array.isArray(domain.introduction)) {
     for (let chunk of domain.introduction) {
       engine.appendChunk(chunk);
     }
@@ -36,7 +36,6 @@ function updateChoices() {
   const choices = [];
 
   for (let key of Object.keys(domain.storylets)) {
-
     if (inventory.has(key)) {
       continue;
     }
