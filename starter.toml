@@ -1,0 +1,7 @@
+title = "Starter Story"
+
+introduction = "It was a dark and story night."
+
+[storylets.meow]
+name = "Meow"
+description = ["A cat meowed.","And that was all."]

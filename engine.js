@@ -16,19 +16,38 @@ const engine = {
     choicesContainer.innerHTML = "";
   },
   setTitle: text => {
+    if (typeof text != "string") {
+      console.error("Title should be a string!");
+    }
     document.title = text;
     titleContainer.innerHTML = text;
   },
   appendChunk: text => {
+    if (typeof text != "string") {
+      console.error("Chunk text should be a string!");
+    }
     let p = document.createElement("p");
     p.innerHTML = text;
     storyContainer.appendChild(p);
   },
   provideChoices: items => {
+    if (!Array.isArray(items)) {
+      console.error("Provided choices should be an array!");
+    }
     choicesContainer.innerText = "";
     for (let item of items) {
       const button = document.createElement("button");
+      if (typeof item.text != "string") {
+        console.error("Choice item", item, "should have a string .text field!");
+      }
       button.innerHTML = item.text;
+      if (typeof item.target != "string") {
+        console.error(
+          "Choice item",
+          item,
+          "should have a string .target field!"
+        );
+      }
       button.onclick = () => {
         applyChoice(item.target);
       };
@@ -38,5 +57,4 @@ const engine = {
   }
 };
 
-
-engine.run("story.toml");
+engine.run(document.currentScript.dataset.domainSource);
