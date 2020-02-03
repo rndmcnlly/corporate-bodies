@@ -1,18 +1,18 @@
 /* global toml */
-/* global story */
+/* global engine */
 
 let domain;
 let inventory;
 
 function start(text) {
   domain = toml.parse(text);
-  story.setTitle(domain.title);
+  engine.setTitle(domain.title);
   if(Array.isArray(domain.introduction)) {
     for (let chunk of domain.introduction) {
-      story.appendChunk(chunk);
+      engine.appendChunk(chunk);
     }
   } else {
-    story.appendChunk(domain.introduction);
+    engine.appendChunk(domain.introduction);
   }
   inventory = new Set();
   updateChoices();
@@ -23,10 +23,10 @@ function applyChoice(target) {
   let scene = domain.storylets[target];
   if (Array.isArray(scene.description)) {
     for (let chunk of scene.description) {
-      story.appendChunk(chunk);
+      engine.appendChunk(chunk);
     }
   } else {
-    story.appendChunk(scene.description);
+    engine.appendChunk(scene.description);
   }
 
   updateChoices();
@@ -57,7 +57,7 @@ function updateChoices() {
     });
   }
 
-  story.provideChoices(choices);
+  engine.provideChoices(choices);
 }
 
 function evaluateCondition(expr) {

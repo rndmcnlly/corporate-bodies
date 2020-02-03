@@ -2,7 +2,19 @@
 /* global titleContainer storyContainer choicesContainer */
 /* global start applyChoice */
 
-const story = {
+const engine = {
+  run: domain_source => {
+    fetch(domain_source).then(async response => {
+      engine.reset();
+      start(await response.text());
+    });
+  },
+  reset: () => {
+    document.title = "";
+    titleContainer.innerHTML = "";
+    storyContainer.innerHTML = "";
+    choicesContainer.innerHTML = "";
+  },
   setTitle: text => {
     document.title = text;
     titleContainer.innerHTML = text;
@@ -27,8 +39,4 @@ const story = {
 };
 
 
-
-fetch(document.currentScript.dataset.domain).then(async response => {
-  start(await response.text());
-});
-
+engine.run("story.toml");
