@@ -26,7 +26,7 @@ description = "A day later you found yourself lingering in the lobby, hoping to 
 
 name = "Distract yourself with work"
 
-description = ["There's no one looking out for you other than yourself. You keep focused, and keep working. You come home exhausted each day, but at least it (barely) pays the bills.",
+description = ["There's no one looking out for you other than yourself. You keep focused, and you keep working. You come home exhausted each day, but at least it (barely) pays the bills.",
 "Your unread email count, just like your 401k account balance, incrementally ticks up each day. You get to spend your emails when you retire, right?"]
 
 [storylets.friends]
@@ -66,7 +66,7 @@ description = "As if the world were conspiring to set you up with this new frien
 name = "Party together"
 requires = ["collaborate", "friends"]
 
-description = ["Your high-school friends manage to convince to come out for a night again. The first experience with them was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
+description = ["Your high-school friends manage to convince to come out for a night again. The first experience with the group was somewhat fun, mostly rehashing the good old days. If you are going to see them again, however, you want it to be part of a new chapter in your life. The conversation leading up to inviting your new friend to the event goes unexpectedly smoothly.",
   "That night, things go even better. A lot of the old gang is looking to what's next, and they embrace you bringing new people into the group."]
 
 [storylets.date1]
