@@ -26,6 +26,8 @@ const story = {
   }
 };
 
+
+
 fetch(document.currentScript.dataset.domain).then(async response => {
   start(await response.text());
 });
